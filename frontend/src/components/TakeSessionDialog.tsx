@@ -1,18 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getOrCreateUserId } from "../userId";
 import "./CreateSessionDialog.css";
 
-const STORAGE_KEY_USER_ID = "straightflush_user_id";
 const STORAGE_KEY_USER_NAME = "straightflush_user_name";
-
-function getOrCreateUserId(): string {
-  let id = localStorage.getItem(STORAGE_KEY_USER_ID);
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem(STORAGE_KEY_USER_ID, id);
-  }
-  return id;
-}
 
 interface SessionInfo {
   id: string;

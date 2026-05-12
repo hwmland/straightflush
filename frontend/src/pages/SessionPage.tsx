@@ -5,6 +5,7 @@ import BecomeOrganizerDialog from "../components/BecomeOrganizerDialog";
 import BecomeSpyDialog from "../components/BecomeSpyDialog";
 import EditCardsDialog from "../components/EditCardsDialog";
 import "./SessionPage.css";
+import { getOrCreateUserId } from "../userId";
 
 interface User {
   id: string;
@@ -75,17 +76,7 @@ function computeStats(votes: Record<string, string>): VoteStats {
   return { avg, median, stddev, min, max, histogram, colorMap };
 }
 
-const STORAGE_KEY_USER_ID = "straightflush_user_id";
 const STORAGE_KEY_USER_NAME = "straightflush_user_name";
-
-function getOrCreateUserId(): string {
-  let id = localStorage.getItem(STORAGE_KEY_USER_ID);
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem(STORAGE_KEY_USER_ID, id);
-  }
-  return id;
-}
 
 function distributeUsers(users: User[]): { top: User[]; right: User[]; bottom: User[]; left: User[] } {
   const n = users.length;

@@ -14,10 +14,11 @@ COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/ ./
+RUN cp -r data/ data-defaults/
 
 # Copy built frontend into static/ so FastAPI serves it
 COPY --from=frontend-build /app/frontend/dist ./static/
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "cp -n data-defaults/* data/ 2>/dev/null; exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
