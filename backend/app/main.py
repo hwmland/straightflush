@@ -4,6 +4,7 @@ import secrets
 from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -49,7 +50,6 @@ class CreateSessionRequest(BaseModel):
 async def create_session(req: CreateSessionRequest):
     organizer_pwd = get_organizer_pwd()
     if not secrets.compare_digest(req.password, organizer_pwd):
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=401, content={"detail": "Invalid password"})
     session = session_manager.create_session(
         req.name,
@@ -63,7 +63,6 @@ async def create_session(req: CreateSessionRequest):
 async def get_session(session_id: str):
     session = session_manager.get_session(session_id)
     if not session:
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=404, content={"detail": "Session not found"})
     users = session_manager.get_users(session_id)
     return {
@@ -90,7 +89,6 @@ class ListSessionsRequest(BaseModel):
 async def list_sessions(req: ListSessionsRequest):
     organizer_pwd = get_organizer_pwd()
     if not secrets.compare_digest(req.password, organizer_pwd):
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=401, content={"detail": "Invalid password"})
     sessions = [
         {"id": s.id, "name": s.name, "organizer_name": s.organizer_name}
@@ -110,11 +108,9 @@ class TakeSessionRequest(BaseModel):
 async def take_session(req: TakeSessionRequest):
     organizer_pwd = get_organizer_pwd()
     if not secrets.compare_digest(req.password, organizer_pwd):
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=401, content={"detail": "Invalid password"})
     session = session_manager.get_session(req.session_id)
     if not session:
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=404, content={"detail": "Session not found"})
     session_manager.set_organizer(req.session_id, req.user_id, req.user_name)
     await broadcast_users(req.session_id)
@@ -125,11 +121,9 @@ async def take_session(req: TakeSessionRequest):
 async def become_organizer(session_id: str, req: BecomeOrganizerRequest):
     session = session_manager.get_session(session_id)
     if not session:
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=404, content={"detail": "Session not found"})
     organizer_pwd = get_organizer_pwd()
     if not secrets.compare_digest(req.password, organizer_pwd):
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=401, content={"detail": "Invalid password"})
     session_manager.set_organizer(session_id, req.user_id, req.user_name)
     await broadcast_users(session_id)
@@ -145,14 +139,11 @@ class BecomeSpyRequest(BaseModel):
 async def become_spy(session_id: str, req: BecomeSpyRequest):
     session = session_manager.get_session(session_id)
     if not session:
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=404, content={"detail": "Session not found"})
     spy_pwd = get_spy_pwd()
     if not spy_pwd:
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=403, content={"detail": "Spy mode not enabled"})
     if not secrets.compare_digest(req.password, spy_pwd):
-        from fastapi.responses import JSONResponse
         return JSONResponse(status_code=401, content={"detail": "Invalid password"})
     session_manager.set_spy(session_id, req.user_id, True)
     await broadcast_users(session_id)
