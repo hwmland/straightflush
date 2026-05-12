@@ -1,9 +1,13 @@
+import { Routes, Route } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import SessionPage from "./pages/SessionPage";
+
 function App() {
   return (
-    <div>
-      <h1>StraightFlush</h1>
-      <p>Planning Poker</p>
-    </div>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/session/:sessionId" element={<SessionPage />} />
+    </Routes>
   );
 }
 

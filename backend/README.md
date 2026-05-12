@@ -43,8 +43,14 @@ pip install -r requirements.txt
 
 ## Running locally
 
-```bash
-uvicorn app.main:app --reload --port 8000
+```powershell
+python run.py --organizer-pwd <your-password> --reload
+```
+
+The `--organizer-pwd` flag can be replaced by the `ORGANIZER_PWD` environment variable:
+
+```powershell
+$env:ORGANIZER_PWD="your-password"; python run.py --reload
 ```
 
 The API will be available at `http://localhost:8000`.
@@ -64,16 +70,20 @@ backend/
 ├── app/
 │   ├── __init__.py     # Package init
 │   ├── main.py         # FastAPI application entry point
+│   ├── sessions.py     # Session manager and data model
 │   └── config.py       # YAML configuration loader
 ├── data/
-│   └── config.yaml     # Application configuration / data
+│   ├── config.yaml     # Application configuration (cards, app metadata)
+│   └── sessions.yaml   # Session data (git-ignored)
+├── run.py              # CLI entry point (--organizer-pwd, --host, --port, --reload)
 ├── requirements.txt    # Python dependencies
 └── README.md           # This file
 ```
 
 ## Configuration
 
-Application data is stored in `data/config.yaml`. The config is loaded at startup via `app/config.py`.
+Application configuration is stored in `data/config.yaml` (app metadata, default card values).
+Session data is stored in `data/sessions.yaml` and is git-ignored.
 
 ## Production
 

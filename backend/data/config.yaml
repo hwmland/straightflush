@@ -1,10 +1,6 @@
-# StraightFlush configuration
-
 app:
   name: StraightFlush
   version: 0.1.0
-
-# Card values used in planning poker sessions
 cards:
   - "4"
   - "8"

@@ -20,3 +20,6 @@ Thumbs.db
 
 # Environment
 .env
+
+# Session data
+backend/data/sessions.yaml

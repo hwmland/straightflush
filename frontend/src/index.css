@@ -1,0 +1,86 @@
+:root {
+  --color-bg: #1a2230;
+  --color-surface: #222e3c;
+  --color-primary: #4a7fa0;
+  --color-primary-dark: #2e6080;
+  --color-primary-light: #346888;
+  --color-text: #ccd8e4;
+  --color-text-muted: #7a96a8;
+  --color-border: #2e4055;
+  --color-table: #1e2d3e;
+  --color-table-border: #2e4a60;
+  --color-card: #263444;
+  --color-card-border: #385570;
+  --color-error: #e05040;
+  --color-gold: #d4a020;
+  --color-silver: #7090a0;
+  --color-overlay: rgba(0, 0, 0, 0.72);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.95rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  background: var(--color-table);
+  border-color: var(--color-primary);
+}
+
+button.primary {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary-dark);
+}
+
+button.primary:hover {
+  background: var(--color-primary-dark);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  outline: none;
+  background: var(--color-table);
+  color: var(--color-text);
+  transition: border-color 0.15s;
+}
+
+input:focus {
+  border-color: var(--color-primary);
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.3rem;
+}
